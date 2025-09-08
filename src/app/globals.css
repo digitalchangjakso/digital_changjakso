@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Dark Reader 호환성을 위한 스타일 정규화 */
+[data-darkreader-scheme] {
+  /* Dark Reader가 활성화되었을 때의 기본 스타일 정규화 */
+}
+
+[data-darkreader-inline-stroke] {
+  /* Dark Reader가 추가한 stroke 속성 정규화 */
+  stroke: currentColor !important;
+}
+
+[data-darkreader-inline-fill] {
+  /* Dark Reader가 추가한 fill 속성 정규화 */
+  fill: currentColor !important;
+}
+
+/* Dark Reader와의 hydration 충돌 방지 */
+html[data-darkreader-scheme] {
+  /* Dark Reader 활성화 시 추가 스타일 */
+}
+
+/* Lucide 아이콘과 Dark Reader 호환성 */
+.lucide {
+  /* Lucide 아이콘의 기본 스타일 보장 */
+  stroke: currentColor !important;
+  fill: none !important;
+}
+
+/* Dark Reader 속성 강제 정규화 */
+svg[data-darkreader-inline-stroke] {
+  stroke: currentColor !important;
+}
+
+svg[data-darkreader-inline-fill] {
+  fill: currentColor !important;
+}
+
+/* 모든 SVG 요소에 대한 Dark Reader 대응 */
+svg {
+  stroke: currentColor;
+  fill: none;
+}
+
+svg[fill="currentColor"] {
+  fill: currentColor !important;
+}
+
+/* Dark Reader가 추가하는 인라인 스타일 오버라이드 */
+[style*="--darkreader-inline-stroke"] {
+  stroke: currentColor !important;
+}
+
+[style*="--darkreader-inline-fill"] {
+  fill: currentColor !important;
+}
